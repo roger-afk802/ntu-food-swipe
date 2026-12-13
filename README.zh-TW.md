@@ -162,7 +162,14 @@ APP_ENV=development ENABLE_DEV_AUTH=1 python -m uvicorn main:app --host 127.0.0.
 
 ## 團隊
 
-本專案由四人小組合作完成，為課程期末專案。個人貢獻將在小組確認後補上。
+本專案由四人小組合作完成，為課程期末專案。
+
+| 成員 | 負責內容 |
+|---|---|
+| [roger-afk802](https://github.com/roger-afk802) | 系統架構、後端開發、推薦演算法、步行路網、系統整合、前端改版、測試及雲端部署 |
+| Member 2 | 前端設計與開發 |
+| Member 3 | 資料庫管理與資料處理 |
+| Member 4 | 書面報告、簡報及影片製作 |
 
 ## AI 輔助開發
 

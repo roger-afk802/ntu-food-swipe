@@ -209,8 +209,14 @@ Supabase secret key.
 
 ## Team
 
-NTU Food Swipe was built by a four-person team as a course final project. Individual contributions
-will be listed here after the team has confirmed them.
+NTU Food Swipe was built by a four-person team as a course final project.
+
+| Member | Responsibilities |
+|---|---|
+| [roger-afk802](https://github.com/roger-afk802) | System architecture, backend, recommendation engine, walking network, system integration, frontend redesign, testing and cloud deployment |
+| Member 2 | Frontend design and development |
+| Member 3 | Database management and data processing |
+| Member 4 | Written report, presentation and video |
 
 ## AI-assisted development
 
