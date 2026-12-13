@@ -1,0 +1,43 @@
+{
+  "user-new": [
+    {
+      "id": "new-shortlist",
+      "user_id": "user-new",
+      "name": "模擬：我的口袋名單",
+      "restaurant_ids": [
+        "restaurant-001",
+        "restaurant-002",
+        "restaurant-004",
+        "restaurant-005"
+      ]
+    },
+    {
+      "id": "new-empty",
+      "user_id": "user-new",
+      "name": "模擬：空集合",
+      "restaurant_ids": []
+    }
+  ],
+  "user-preferences": [
+    {
+      "id": "preferences-shortlist",
+      "user_id": "user-preferences",
+      "name": "模擬：我的晚餐選項",
+      "restaurant_ids": [
+        "restaurant-002",
+        "restaurant-007"
+      ]
+    }
+  ],
+  "user-active": [
+    {
+      "id": "active-shortlist",
+      "user_id": "user-active",
+      "name": "模擬：我的宵夜名單",
+      "restaurant_ids": [
+        "restaurant-004",
+        "restaurant-005"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+# Optional estimator runtime. No OSMnx, GIS stack, or Overpass client required.
+networkx==3.7
+numpy==2.5.5
+scipy==1.18.1

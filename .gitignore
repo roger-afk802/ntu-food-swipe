@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Environment files and credentials: keep only the example
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*credentials*.json
+*service-account*.json
+
+# Private runtime assets and generated routing data (not distributed)
+/data/routing/
+/data/restaurants_real*.json
+/data/ai_research/
+*.graphml
+*.compact.json
+
+# Backups, bundles, logs and local tooling
+*.bundle
+*.bak
+*.backup
+*.log
+*.sqlite
+node_modules/
+
+# Editor and OS files
+.DS_Store
+.vscode/
+.idea/

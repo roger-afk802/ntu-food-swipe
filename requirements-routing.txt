@@ -1,0 +1,7 @@
+# Offline routing experiments and artifact preparation only.
+# Phase 6.6.1, verified with Python 3.13.5 on macOS ARM64.
+osmnx[neighbors]==2.2.0
+networkx==3.7
+pyproj==3.8.0
+scikit-learn==1.9.1
+scipy==1.18.1

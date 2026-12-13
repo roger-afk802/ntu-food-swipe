@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>隱私權政策｜台大吃什麼 NTU Food Swipe</title>
+  <meta name="theme-color" content="#faf8f4" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23c0361b'/%3E%3Cpath d='M6.5 16h19a9.5 9.5 0 0 1-19 0z' fill='%23faf8f4'/%3E%3Cpath d='M16.5 13 22.5 6.5M19.5 13.5l6-5' stroke='%23faf8f4' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="design-system.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand" href="/" aria-label="回到台大吃什麼首頁">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#c0361b"/><path d="M6.5 16h19a9.5 9.5 0 0 1-19 0z" fill="#faf8f4"/><path d="M16.5 13 22.5 6.5M19.5 13.5l6-5" stroke="#faf8f4" stroke-width="2.2" stroke-linecap="round"/></svg>
+        <span class="brand-text"><span class="brand-name">台大吃什麼</span><span class="brand-sub" lang="en">NTU FOOD SWIPE</span></span>
+      </a>
+    </div>
+  </header>
+
+  <main class="doc">
+    <div class="doc-head">
+      <p class="eyebrow">法律資訊</p>
+      <h1>隱私權政策</h1>
+      <p>生效日期 2026 年 12 月 9 日</p>
+    </div>
+      <h2>一、關於本服務</h2>
+      <p>「台大吃什麼 NTU Food Swipe」（以下稱本服務）是國立臺灣大學「程式設計與網路資料搜集」課程的四人小組期末作業，
+        為免費、非營利的課堂專案，提供台大公館周邊餐廳的個人化推薦。本政策說明本服務實際蒐集哪些資料、如何使用與保存。</p>
+
+      <h2>二、我們蒐集的資料</h2>
+      <p><strong>1. Google 帳號登入資料</strong></p>
+      <ul>
+        <li>本服務透過 Supabase Auth 使用 Google 登入，只請求基本的電子郵件與個人資料權限。</li>
+        <li>登入時會取得你的電子郵件地址、Google 帳號識別碼、姓名及大頭貼網址。姓名與大頭貼網址會另存為你的個人檔案。</li>
+        <li>我們不會取得你的 Google 密碼，也不會存取 Gmail、雲端硬碟、聯絡人或其他 Google 服務的資料。</li>
+      </ul>
+      <p><strong>2. 你在本服務中建立的資料</strong></p>
+      <ul>
+        <li>料理偏好與預設預算。</li>
+        <li>滑卡紀錄：你對哪些餐廳左滑或右滑，以及時間。</li>
+        <li>選餐紀錄：你最後選擇的餐廳與時間。</li>
+        <li>評價：星等，以及你選填的簡短留言。</li>
+        <li>收藏：你建立的集合名稱及其中的餐廳。</li>
+      </ul>
+      <p><strong>3. 位置資訊</strong></p>
+      <ul>
+        <li>只有在你按下「使用 GPS 定位」並允許瀏覽器取得位置時，本服務才會讀取裝置位置；你也可以改為手動輸入座標。</li>
+        <li>座標只會隨該次推薦請求送到伺服器，用來計算到各餐廳的步行距離。本服務不會把你的位置寫入資料庫，也不會在應用程式中記錄位置。</li>
+        <li>按下 Google Maps 導航連結時，連結會帶有本次推薦使用的起點座標與餐廳目的地，並開啟 Google Maps。之後的處理適用 Google 的隱私權政策。</li>
+      </ul>
+      <p><strong>4. 瀏覽器中的資料</strong></p>
+      <ul>
+        <li>登入狀態：Supabase 的登入程式會把登入工作階段存在你的瀏覽器中，讓你重新整理後仍保持登入；登出後即清除。</li>
+        <li>推薦曝光次數：為了避免重複推薦同一家店，瀏覽器分頁會暫存本次看過的餐廳與次數，關閉分頁後清除，不會上傳保存。</li>
+        <li>本服務沒有使用廣告、追蹤或網站分析工具。</li>
+      </ul>
+      <p><strong>5. 服務供應商的技術紀錄</strong></p>
+      <p>本服務部署於 Google Cloud Run（台灣區域），並使用 Supabase 提供登入與資料庫。這些供應商會依其服務，為維運與安全自動記錄連線紀錄，
+        例如 IP 位址、時間、請求的網址與瀏覽器類型。</p>
+
+      <h2>三、資料的使用方式</h2>
+      <ul>
+        <li>確認你的身分，讓你只能存取自己的資料。</li>
+        <li>產生個人化推薦：偏好、滑卡、選餐與評價會影響推薦分數。推薦以固定規則計算，不使用機器學習或大型語言模型。</li>
+        <li>保存你的收藏與評價，供你之後使用。</li>
+      </ul>
+      <p>我們不會出售你的資料，也不會用於廣告。</p>
+
+      <h2>四、誰可以看到你的資料</h2>
+      <ul>
+        <li>資料庫以存取規則限制每位使用者只能讀寫自己的偏好、紀錄、評價與收藏。你的評價與留言不會顯示給其他使用者。</li>
+        <li>本組成員為維護服務，可透過 Supabase 管理介面存取資料庫。</li>
+        <li>資料會由上述服務供應商（Google、Supabase）代為處理與保存。載入登入程式時，你的瀏覽器會連線到 jsDelivr 內容傳遞網路。</li>
+      </ul>
+
+      <h2>五、保存與刪除</h2>
+      <ul>
+        <li>資料會保存在本服務的資料庫中，直到你要求刪除或本組刪除此專案。</li>
+        <li>網站目前沒有自行刪除資料的功能。如需刪除帳號及所有相關資料，或取得你的資料副本，請來信聯絡我們；本組會以人工方式處理。刪除帳號時，偏好、滑卡、選餐、評價與收藏會一併刪除。</li>
+      </ul>
+
+      <h2>六、餐廳資料</h2>
+      <p>餐廳名稱與位置來自 OpenStreetMap（© OpenStreetMap contributors，ODbL 授權），部分價格、餐別與營業時間為本組依公開網路資訊整理的估算。這些是餐廳資訊，不是使用者個人資料。</p>
+
+      <h2>七、政策變更</h2>
+      <p>本政策如有修改，會更新本頁內容與生效日期。</p>
+
+      <h2>八、聯絡我們</h2>
+      <p>對本政策或你的資料有任何問題，請來信：<a href="mailto:rogerprojectz@gmail.com">rogerprojectz@gmail.com</a></p>
+
+      <p class="muted"><a href="/">回到首頁</a> · <a href="/terms">服務條款</a></p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <p>台大吃什麼 · 課程專案</p>
+      <div class="footer-links"><a href="/">回到首頁</a><a href="/privacy">隱私權政策</a><a href="/terms">服務條款</a></div>
+    </div>
+  </footer>
+</body>
+</html>

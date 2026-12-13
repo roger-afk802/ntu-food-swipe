@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#faf8f4" />
+  <title>台大吃什麼｜NTU Food Swipe</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23c0361b'/%3E%3Cpath d='M6.5 16h19a9.5 9.5 0 0 1-19 0z' fill='%23faf8f4'/%3E%3Cpath d='M16.5 13 22.5 6.5M19.5 13.5l6-5' stroke='%23faf8f4' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="design-system.css" />
+  <link rel="stylesheet" href="app.css" />
+</head>
+<body data-view="login">
+  <header class="site-header">
+    <div class="site-header-inner">
+      <h1 class="brand-heading">
+        <a class="brand" href="/">
+          <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#c0361b"/><path d="M6.5 16h19a9.5 9.5 0 0 1-19 0z" fill="#faf8f4"/><path d="M16.5 13 22.5 6.5M19.5 13.5l6-5" stroke="#faf8f4" stroke-width="2.2" stroke-linecap="round"/></svg>
+          <span class="brand-text"><span class="brand-name">台大吃什麼</span><span class="brand-sub" lang="en">NTU FOOD SWIPE</span></span>
+        </a>
+      </h1>
+      <div class="account">
+        <button id="accountToggle" class="hidden quiet header-action account-toggle" data-icon="user" type="button"
+          aria-expanded="false" aria-controls="accountPanel" title="帳號">帳號</button>
+        <div id="accountPanel" class="account-panel">
+          <div id="userInfo" class="account-name">尚未登入</div>
+          <button id="editPrefBtn" class="hidden quiet header-action" data-icon="sliders" type="button" title="重設偏好">重設偏好</button>
+          <button id="logoutBtn" class="hidden quiet header-action" data-icon="logout" type="button" title="切換帳號">切換模擬使用者</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <p id="status" role="status" class="visually-hidden"></p>
+    <div id="diagPanel" class="diag-panel hidden"></div>
+
+    <!-- 1. 登入畫面 -->
+    <section id="loginView" class="view view-login" aria-labelledby="loginTitle">
+      <div class="login-hero">
+        <svg class="illus illus-hero" viewBox="0 0 240 180" aria-hidden="true" fill="none" stroke="#1a1814" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 156c26 14 56 16 86 8" stroke="#d4ccbf" stroke-dasharray="2 6"/>
+          <rect x="66" y="22" width="108" height="136" rx="10" fill="#f2efe8" transform="rotate(-9 120 90)"/>
+          <rect x="66" y="22" width="108" height="136" rx="10" fill="#faf8f4" transform="rotate(6 120 90)"/>
+          <g transform="rotate(-2 120 90)">
+            <rect x="66" y="20" width="108" height="138" rx="10" fill="#fff"/>
+            <path d="M88 66h64a32 32 0 0 1-64 0z" fill="#fbeee9"/>
+            <path d="M113 60 132 38M122 61l18-16"/>
+            <path d="M101 52c-3-5 3-8 0-13M112 48c-3-5 3-8 0-13" stroke="#c0361b"/>
+            <path d="M84 116h50M84 128h72M84 140h38" stroke="#d4ccbf"/>
+          </g>
+          <circle cx="32" cy="116" r="18" fill="#fff"/>
+          <path d="m26 110 12 12M38 110l-12 12"/>
+          <circle cx="208" cy="106" r="21" fill="#c0361b" stroke="#c0361b"/>
+          <path d="M208 116s-8.5-4.9-8.5-11.1a4.5 4.5 0 0 1 8.5-2.4 4.5 4.5 0 0 1 8.5 2.4c0 6.2-8.5 11.1-8.5 11.1z" fill="#fff" stroke="#fff" stroke-width="1.5"/>
+        </svg>
+        <p class="eyebrow">台大公館周邊 · 步行可達的餐廳</p>
+        <h2 id="loginTitle" class="display" tabindex="-1">這餐吃什麼，<br />滑一滑就決定。</h2>
+        <p class="lead">登入後依你的偏好、預算與步行距離推薦台大周邊餐廳。價格與時段為本組依公開網路資訊整理的估算，僅供參考。</p>
+        <ul class="value-list">
+          <li><span class="icon" data-icon="route" aria-hidden="true"></span><span>以台大周邊步行路網估算距離與時間</span></li>
+          <li><span class="icon" data-icon="heart" aria-hidden="true"></span><span>依你的料理偏好、滑卡與評價調整排序</span></li>
+          <li><span class="icon" data-icon="alert" aria-hidden="true"></span><span>營業時間或價格未確認時，卡片會明確標示</span></li>
+        </ul>
+      </div>
+      <div class="login-card">
+        <div class="login-ready">
+          <h3 class="subhead">使用 Google 帳號開始</h3>
+          <p class="muted">只用於識別你的偏好與紀錄，不會存取 Gmail 或雲端硬碟。</p>
+          <button id="googleLoginBtn" class="primary block large" type="button" disabled>使用 Google 帳戶登入</button>
+          <div id="devLogin" class="dev-login hidden">
+            <label for="devUserSelect">本機開發測試模式 · 模擬使用者</label>
+            <div class="row">
+              <select id="devUserSelect">
+                <option value="user-new">新使用者</option>
+                <option value="user-preferences">測試帳號 2</option>
+                <option value="user-active">測試帳號 3</option>
+              </select>
+              <button id="devLoginBtn" class="primary" type="button">進入測試網站</button>
+            </div>
+          </div>
+          <p class="login-legal">登入即表示同意<a href="/terms">服務條款</a>與<a href="/privacy">隱私權政策</a>。</p>
+        </div>
+        <div class="login-restoring" aria-hidden="true">
+          <span class="spinner"></span>
+          <p class="subhead">正在載入你的帳號…</p>
+          <span class="skeleton-line"></span>
+          <span class="skeleton-line short"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 初次偏好設定 -->
+    <section id="onboardingView" class="view view-onboarding hidden" aria-labelledby="onboardingTitle">
+      <div class="view-head">
+        <p class="eyebrow">偏好設定</p>
+        <h2 id="onboardingTitle" class="title" tabindex="-1">初次偏好設定</h2>
+        <p class="lead">選擇喜歡的料理（可複選），推薦時會優先排序，其他料理仍會出現。也可以先略過，之後再從「重設偏好」修改。</p>
+      </div>
+      <p id="quizCount" class="quiz-count" aria-live="polite"></p>
+      <div id="quizContainer"></div>
+
+      <div class="field-grid prefs-defaults">
+        <div>
+          <label for="dietarySelect">本次瀏覽預設飲食條件</label>
+          <select id="dietarySelect">
+            <option value="">無限制</option>
+            <option value="vegetarian">素食</option>
+            <option value="vegan">純素</option>
+            <option value="no_beef">不吃牛肉</option>
+            <option value="no_pork">不吃豬肉</option>
+          </select>
+        </div>
+        <div>
+          <label for="defaultBudgetInput">預設預算（元）</label>
+          <input id="defaultBudgetInput" type="number" inputmode="numeric" min="1" step="1" value="200" />
+        </div>
+      </div>
+
+      <div class="action-row">
+        <button id="savePrefBtn" class="primary large" type="button">儲存偏好並進入條件篩選</button>
+        <button id="skipPrefBtn" class="quiet large" type="button">略過，直接開始</button>
+      </div>
+    </section>
+
+    <!-- 3. 本餐條件與自建集合 -->
+    <section id="filterView" class="view view-filter hidden" aria-labelledby="filterTitle">
+      <div class="view-head">
+        <p class="eyebrow">本餐條件</p>
+        <h2 id="filterTitle" class="title" tabindex="-1">這餐想怎麼吃？</h2>
+      </div>
+      <div class="filter-layout">
+        <div class="filter-main">
+          <fieldset id="periodSelect" class="field-block">
+            <legend class="field-label">用餐時段</legend>
+            <div class="segmented" role="radiogroup" aria-label="用餐時段">
+              <label class="segment"><input type="radio" name="mealPeriod" value="" /><span>不限</span></label>
+              <label class="segment"><input type="radio" name="mealPeriod" value="breakfast" /><span>早餐</span></label>
+              <label class="segment"><input type="radio" name="mealPeriod" value="lunch" checked /><span>午餐</span></label>
+              <label class="segment"><input type="radio" name="mealPeriod" value="dinner" /><span>晚餐</span></label>
+              <label class="segment"><input type="radio" name="mealPeriod" value="late_night" /><span>宵夜</span></label>
+            </div>
+          </fieldset>
+
+          <div class="field-block">
+            <div class="field-label-row">
+              <label class="field-label" for="walkRange">最遠步行時間</label>
+              <output id="walkOutput" class="field-value" for="walkRange walkInput">15 分鐘</output>
+            </div>
+            <input id="walkRange" class="range" type="range" min="1" max="30" step="1" value="15" aria-describedby="walkScale" />
+            <div id="walkScale" class="range-scale" aria-hidden="true"><span>1</span><span>10</span><span>20</span><span>30 分</span></div>
+            <div class="custom-value">
+              <label for="walkInput">自訂分鐘</label>
+              <input id="walkInput" type="number" inputmode="decimal" min="0.1" step="any" value="15" />
+            </div>
+          </div>
+
+          <div class="field-block">
+            <div class="field-label-row">
+              <span class="field-label" id="budgetLabel">單餐預算上限</span>
+            </div>
+            <div id="budgetQuick" class="chip-row" role="group" aria-labelledby="budgetLabel">
+              <button type="button" class="chip" data-budget="100">NT$100</button>
+              <button type="button" class="chip" data-budget="150">NT$150</button>
+              <button type="button" class="chip" data-budget="200">NT$200</button>
+              <button type="button" class="chip" data-budget="300">NT$300</button>
+              <button type="button" class="chip" data-budget="500">NT$500</button>
+            </div>
+            <div class="custom-value">
+              <label for="budgetInput">自訂金額（元）</label>
+              <input id="budgetInput" type="number" inputmode="numeric" min="1" step="1" value="200" />
+            </div>
+          </div>
+
+          <fieldset id="dietaryFilter" class="field-block">
+            <legend class="field-label">飲食條件（可複選）</legend>
+            <p id="dietCoverage" class="notice hidden" data-icon="info">目前具明確飲食標示的店家有限。過敏原請向店家確認。</p>
+            <div class="chip-row">
+              <label class="chip check-chip"><input type="checkbox" value="vegetarian" /><span>素食</span></label>
+              <label class="chip check-chip"><input type="checkbox" value="vegan" /><span>純素</span></label>
+              <label class="chip check-chip"><input type="checkbox" value="no_beef" /><span>不吃牛肉</span></label>
+              <label class="chip check-chip"><input type="checkbox" value="no_pork" /><span>不吃豬肉</span></label>
+            </div>
+          </fieldset>
+
+          <div class="field-block">
+            <label class="field-label" for="collectionSelect">自建集合（選填）</label>
+            <select id="collectionSelect">
+              <option value="">全部餐廳</option>
+            </select>
+          </div>
+        </div>
+
+        <aside class="filter-aside">
+          <section id="locationCard" class="location-card" data-state="idle" aria-labelledby="locationTitle">
+            <div class="location-head">
+              <svg class="location-art" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="10" fill="#f2efe8"/><path d="M0 31h48M17 0v48M35 0v48" stroke="#e3ddd2" stroke-width="2"/><path d="M24 36s-8.5-7.3-8.5-14.6a8.5 8.5 0 0 1 17 0C32.5 28.7 24 36 24 36z" fill="#c0361b"/><circle cx="24" cy="21.5" r="3" fill="#fff"/></svg>
+              <div>
+                <h3 id="locationTitle" class="location-title">出發位置</h3>
+                <p id="locationStatus" class="location-status" aria-live="polite">可使用 GPS 或手動輸入測試座標。</p>
+              </div>
+            </div>
+            <div class="location-actions">
+              <button id="gpsBtn" data-icon="locate" type="button">使用 GPS 定位</button>
+              <button id="testLocationBtn" class="quiet hidden" type="button">填入台大模擬位置</button>
+            </div>
+            <details id="manualCoords" class="manual-coords">
+              <summary>手動輸入座標</summary>
+              <div class="field-grid coords">
+                <div><label for="latInput">緯度</label><input id="latInput" type="number" inputmode="decimal" min="-90" max="90" step="any"></div>
+                <div><label for="lonInput">經度</label><input id="lonInput" type="number" inputmode="decimal" min="-180" max="180" step="any"></div>
+              </div>
+            </details>
+          </section>
+          <div class="cta-bar">
+            <p id="filterResult" class="filter-result" aria-live="polite"></p>
+            <button id="startSwipeBtn" class="primary block large" type="button">取得推薦並開始滑卡</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 4. 滑卡與候選決策（最多 3 家） -->
+    <section id="swipeView" class="view view-swipe hidden" aria-labelledby="swipeTitle">
+      <div class="swipe-layout">
+        <div class="swipe-stage">
+          <div class="stage-head">
+            <div>
+              <p class="eyebrow">本輪推薦</p>
+              <h2 id="swipeTitle" class="stage-title" tabindex="-1">左右滑卡推薦</h2>
+            </div>
+            <span id="deckProgress" class="deck-progress">0 / 0</span>
+          </div>
+          <div class="deck-meter" aria-hidden="true"><span id="deckMeterFill"></span></div>
+          <p id="roundSummary" class="round-summary"></p>
+          <p id="eligibleCount" class="eligible" aria-live="polite"></p>
+          <div id="deckWrap" class="deck-wrap"></div>
+          <div class="swipe-actions">
+            <div class="swipe-action">
+              <button id="swipeLeftBtn" class="round-button pass" data-icon="x" type="button" aria-label="不喜歡（左滑）" aria-keyshortcuts="ArrowLeft">不喜歡</button>
+              <span class="action-caption" aria-hidden="true">略過<kbd class="kbd">←</kbd></span>
+            </div>
+            <div class="swipe-action">
+              <button id="swipeRightBtn" class="round-button like" data-icon="heart" type="button" aria-label="喜歡（右滑）" aria-keyshortcuts="ArrowRight">喜歡</button>
+              <span class="action-caption" aria-hidden="true">加入候選<kbd class="kbd">→</kbd></span>
+            </div>
+          </div>
+          <p class="hint swipe-hint">拖曳卡片或按下方按鈕：左滑跳過、右滑加入候選清單（最多 3 家）。</p>
+        </div>
+
+        <aside class="swipe-aside" aria-labelledby="candidateTitle">
+          <div class="decide-head">
+            <p class="eyebrow">候選決策</p>
+            <h2 class="decide-title">從候選中選一家</h2>
+            <p class="lead decide-lead">比較步行、價格與營業資訊，按「就吃這家」記錄這餐的選擇。</p>
+          </div>
+          <div class="aside-head">
+            <h3 id="candidateTitle" class="aside-title">候選清單（<span id="candidateCount">0</span> / 3 家）</h3>
+            <span id="candidateSlots" class="slots" aria-hidden="true"><i></i><i></i><i></i></span>
+          </div>
+          <div id="candidateList"></div>
+          <div class="aside-actions">
+            <button id="finishSwipeEarlyBtn" type="button">直接從候選挑選</button>
+            <button id="backToFilterBtn" class="quiet" data-icon="arrow-left" type="button">重新設定條件</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 5. 餐後評價回饋 -->
+    <section id="reviewView" class="view view-review hidden" aria-labelledby="reviewTitle">
+      <div class="review-layout">
+        <div class="review-choice">
+          <p class="eyebrow">你的選擇</p>
+          <h2 id="reviewTitle" class="title" tabindex="-1">餐後評價回饋</h2>
+          <p id="reviewRestaurantTitle" class="lead"></p>
+          <a id="mapsLink" class="button directions-link" data-icon="navigate" target="_blank" rel="noopener noreferrer">在 Google Maps 查看模擬座標的步行方向</a>
+          <p id="mapsHint" class="hint"></p>
+        </div>
+
+        <div class="review-form">
+          <fieldset id="starsSelect" class="field-block stars">
+            <legend class="field-label">這餐滿意度（1～5 顆星）</legend>
+            <div class="star-row">
+              <label class="star"><input type="radio" name="stars" value="1" aria-label="1 顆星 - 不合胃口，大幅降分" /><span class="star-icon" aria-hidden="true"></span></label>
+              <label class="star"><input type="radio" name="stars" value="2" aria-label="2 顆星 - 普普，降分" /><span class="star-icon" aria-hidden="true"></span></label>
+              <label class="star"><input type="radio" name="stars" value="3" aria-label="3 顆星 - 普通" checked /><span class="star-icon" aria-hidden="true"></span></label>
+              <label class="star"><input type="radio" name="stars" value="4" aria-label="4 顆星 - 不錯" /><span class="star-icon" aria-hidden="true"></span></label>
+              <label class="star"><input type="radio" name="stars" value="5" aria-label="5 顆星 - 超讚，下次優先推" /><span class="star-icon" aria-hidden="true"></span></label>
+            </div>
+            <p id="starsLabel" class="star-label">3 顆星 - 普通</p>
+          </fieldset>
+          <div class="field-block">
+            <label class="field-label" for="commentInput">簡短筆記（選填）</label>
+            <input id="commentInput" type="text" maxlength="1000" placeholder="例如：出餐快、份量剛好、下次想吃別道" />
+          </div>
+          <button id="saveToCollectionBtn" class="save-collection" data-icon="bookmark" type="button">加入「想再去」集合</button>
+          <div class="action-row">
+            <button id="submitReviewBtn" class="primary large" type="button">送出評價並回到條件篩選</button>
+            <button id="skipReviewBtn" class="quiet large" type="button">略過評價</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <p>台大吃什麼 · 課程專案。價格與營業時段為估算，請以店家現場為準。</p>
+      <div class="footer-links">
+        <p id="catalogAttribution" class="hidden"><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors · ODbL</a></p>
+        <a href="/privacy">隱私權政策</a>
+        <a href="/terms">服務條款</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Visual only: screen readers hear the same message from #status. -->
+  <div id="toast" class="toast">
+    <span id="toastText"></span>
+    <button id="toastClose" class="quiet toast-close" data-icon="x" type="button" aria-label="關閉訊息"></button>
+  </div>
+
+  <script src="oauth.js" defer></script>
+  <script src="location.js" defer></script>
+  <script src="navigation-hints.js" defer></script>
+  <script src="navigation.js" defer></script>
+  <script src="cuisine-options.js" defer></script>
+  <script src="business-links.js" defer></script>
+  <script src="business-page.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+# Haversine and backend. Add requirements-routing-runtime.txt for walking_network.
+# Pinned to the versions that pass the full test suite, so the Cloud Run image matches it.
+fastapi==0.165.0
+pydantic==2.14.4
+uvicorn==0.55.0
+pytest==9.2.0
+httpx==0.29.0
+# services/google_places.py imports httpx2; the app cannot start without it.
+httpx2==2.16.2

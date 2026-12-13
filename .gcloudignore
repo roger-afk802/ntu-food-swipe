@@ -1,0 +1,34 @@
+# Cloud Run source upload: send only what the Dockerfile needs.
+# Gitignore syntax cannot re-include a file under an excluded folder, so each parent is reopened.
+/*
+!/.dockerignore
+!/Dockerfile
+!/requirements.txt
+!/requirements-routing-runtime.txt
+!/main.py
+!/api_errors.py
+!/api_schemas.py
+!/config.py
+!/dependencies.py
+!/schemas.py
+!/repositories/
+!/routers/
+!/services/
+!/frontend/
+__pycache__/
+.DS_Store
+
+# The two private runtime assets. Source records, CSVs and backups stay local.
+!/data/
+/data/*
+!/data/excluded_restaurants.json
+!/data/routing/
+/data/routing/*
+!/data/routing/direction-validation/
+/data/routing/direction-validation/*
+!/data/routing/direction-validation/default-walk.compact.json
+!/data/routing/production-restaurant-enrichment/
+/data/routing/production-restaurant-enrichment/*
+!/data/routing/production-restaurant-enrichment/ai-merged/
+/data/routing/production-restaurant-enrichment/ai-merged/*
+!/data/routing/production-restaurant-enrichment/ai-merged/restaurants_real.json

@@ -1,0 +1,60 @@
+[
+  {
+    "user_id": "user-new",
+    "preferences": {
+      "preferred_cuisines": [],
+      "preferred_budget": null
+    },
+    "history": {
+      "swipes": [],
+      "ratings": [],
+      "meals": []
+    }
+  },
+  {
+    "user_id": "user-preferences",
+    "preferences": {
+      "preferred_cuisines": ["taiwanese", "vegetarian"],
+      "preferred_budget": 180
+    },
+    "history": {
+      "swipes": [],
+      "ratings": [],
+      "meals": []
+    }
+  },
+  {
+    "user_id": "user-active",
+    "preferences": {
+      "preferred_cuisines": ["japanese", "noodles"],
+      "preferred_budget": 250
+    },
+    "history": {
+      "swipes": [
+        {
+          "restaurant_id": "restaurant-002",
+          "direction": "right",
+          "timestamp": "2026-11-28T12:15:00+08:00"
+        },
+        {
+          "restaurant_id": "restaurant-009",
+          "direction": "left",
+          "timestamp": "2026-11-27T18:40:00+08:00"
+        }
+      ],
+      "ratings": [
+        {
+          "restaurant_id": "restaurant-015",
+          "rating": 5,
+          "timestamp": "2026-11-29T19:30:00+08:00"
+        }
+      ],
+      "meals": [
+        {
+          "restaurant_id": "restaurant-015",
+          "timestamp": "2026-11-29T19:45:00+08:00"
+        }
+      ]
+    }
+  }
+]

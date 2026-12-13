@@ -1,0 +1,306 @@
+{
+  "restaurant-001": {
+    "meal_periods": [
+      "breakfast"
+    ],
+    "dietary_tags": [
+      "vegetarian"
+    ],
+    "opening_hours": {
+      "monday": [
+        {
+          "start": "06:00",
+          "end": "10:00"
+        }
+      ],
+      "tuesday": [
+        {
+          "start": "06:00",
+          "end": "10:00"
+        }
+      ],
+      "wednesday": [
+        {
+          "start": "06:00",
+          "end": "10:00"
+        }
+      ],
+      "thursday": [
+        {
+          "start": "06:00",
+          "end": "10:00"
+        }
+      ],
+      "friday": [
+        {
+          "start": "06:00",
+          "end": "10:00"
+        }
+      ],
+      "saturday": [
+        {
+          "start": "06:00",
+          "end": "10:00"
+        }
+      ],
+      "sunday": [
+        {
+          "start": "06:00",
+          "end": "10:00"
+        }
+      ]
+    }
+  },
+  "restaurant-002": {
+    "meal_periods": [
+      "lunch",
+      "dinner"
+    ],
+    "dietary_tags": [
+      "no_beef"
+    ],
+    "opening_hours": {
+      "monday": [
+        {
+          "start": "11:00",
+          "end": "14:00"
+        },
+        {
+          "start": "17:00",
+          "end": "20:00"
+        }
+      ],
+      "tuesday": [
+        {
+          "start": "11:00",
+          "end": "14:00"
+        },
+        {
+          "start": "17:00",
+          "end": "20:00"
+        }
+      ],
+      "wednesday": [
+        {
+          "start": "11:00",
+          "end": "14:00"
+        },
+        {
+          "start": "17:00",
+          "end": "20:00"
+        }
+      ],
+      "thursday": [
+        {
+          "start": "11:00",
+          "end": "14:00"
+        },
+        {
+          "start": "17:00",
+          "end": "20:00"
+        }
+      ],
+      "friday": [
+        {
+          "start": "11:00",
+          "end": "14:00"
+        },
+        {
+          "start": "17:00",
+          "end": "20:00"
+        }
+      ],
+      "saturday": [
+        {
+          "start": "11:00",
+          "end": "14:00"
+        },
+        {
+          "start": "17:00",
+          "end": "20:00"
+        }
+      ],
+      "sunday": [
+        {
+          "start": "11:00",
+          "end": "14:00"
+        },
+        {
+          "start": "17:00",
+          "end": "20:00"
+        }
+      ]
+    }
+  },
+  "restaurant-004": {
+    "meal_periods": [
+      "lunch",
+      "dinner",
+      "late_night"
+    ],
+    "dietary_tags": [
+      "vegetarian",
+      "vegan",
+      "no_pork"
+    ],
+    "opening_hours": {
+      "monday": [
+        {
+          "start": "17:00",
+          "end": "01:00"
+        }
+      ],
+      "tuesday": [
+        {
+          "start": "17:00",
+          "end": "01:00"
+        }
+      ],
+      "wednesday": [
+        {
+          "start": "17:00",
+          "end": "01:00"
+        }
+      ],
+      "thursday": [
+        {
+          "start": "17:00",
+          "end": "01:00"
+        }
+      ],
+      "friday": [
+        {
+          "start": "17:00",
+          "end": "01:00"
+        }
+      ],
+      "saturday": [
+        {
+          "start": "17:00",
+          "end": "01:00"
+        }
+      ],
+      "sunday": [
+        {
+          "start": "17:00",
+          "end": "01:00"
+        }
+      ]
+    }
+  },
+  "restaurant-005": {
+    "meal_periods": [
+      "breakfast",
+      "lunch",
+      "dinner",
+      "late_night"
+    ],
+    "dietary_tags": [
+      "no_beef"
+    ],
+    "opening_hours": {
+      "monday": [
+        {
+          "start": "00:00",
+          "end": "24:00"
+        }
+      ],
+      "tuesday": [
+        {
+          "start": "00:00",
+          "end": "24:00"
+        }
+      ],
+      "wednesday": [
+        {
+          "start": "00:00",
+          "end": "24:00"
+        }
+      ],
+      "thursday": [
+        {
+          "start": "00:00",
+          "end": "24:00"
+        }
+      ],
+      "friday": [
+        {
+          "start": "00:00",
+          "end": "24:00"
+        }
+      ],
+      "saturday": [
+        {
+          "start": "00:00",
+          "end": "24:00"
+        }
+      ],
+      "sunday": [
+        {
+          "start": "00:00",
+          "end": "24:00"
+        }
+      ]
+    }
+  },
+  "restaurant-007": {
+    "meal_periods": [
+      "lunch",
+      "dinner"
+    ],
+    "dietary_tags": [
+      "vegetarian"
+    ],
+    "opening_hours": {
+      "monday": [
+        {
+          "start": "11:30",
+          "end": "21:00"
+        }
+      ],
+      "tuesday": [
+        {
+          "start": "11:30",
+          "end": "21:00"
+        }
+      ],
+      "wednesday": [
+        {
+          "start": "11:30",
+          "end": "21:00"
+        }
+      ],
+      "thursday": [
+        {
+          "start": "11:30",
+          "end": "21:00"
+        }
+      ],
+      "friday": [
+        {
+          "start": "11:30",
+          "end": "21:00"
+        }
+      ],
+      "saturday": [
+        {
+          "start": "11:30",
+          "end": "21:00"
+        }
+      ],
+      "sunday": []
+    }
+  },
+  "restaurant-008": {
+    "meal_periods": [
+      "dinner"
+    ],
+    "dietary_tags": null,
+    "opening_hours": null
+  },
+  "restaurant-009": {
+    "meal_periods": [],
+    "dietary_tags": [],
+    "opening_hours": null
+  }
+}
